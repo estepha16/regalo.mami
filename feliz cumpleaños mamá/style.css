@@ -1,0 +1,265 @@
+
+/* =========================
+🌙 MODO OSCURO GENERAL
+========================= */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    /* fondo oscuro con imagen suave */
+    background: url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6")
+    center/cover no-repeat fixed;
+
+    color: #fff;
+}
+
+/* capa oscura más fuerte */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    z-index: 1;
+}
+
+/* =========================
+📦 CONTENEDOR OSCURO
+========================= */
+.container {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(20, 20, 20, 0.85);
+    border-radius: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+    text-align: center;
+
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+/* =========================
+🌻 BOTONES
+========================= */
+button {
+    padding: 12px;
+    margin: 5px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #ff9800;
+    color: white;
+    font-size: 16px;
+
+    cursor: pointer;
+    width: 100%;
+    max-width: 250px;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffb74d;
+    transform: scale(1.05);
+}
+
+/* =========================
+📊 BARRA DE CARGA
+========================= */
+.barra {
+    width: 100%;
+    height: 20px;
+
+    background: #333;
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.progreso {
+    height: 100%;
+    width: 0%;
+
+    background: orange;
+    transition: 0.3s;
+}
+
+/* =========================
+🔒 BLOQUEO
+========================= */
+.bloqueo {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.9);
+
+    z-index: 999;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+}
+
+/* =========================
+✨ ANIMACIONES
+========================= */
+.fade {
+    animation: aparecer 1.2s ease;
+}
+
+.fade-out {
+    animation: desaparecer 1.2s forwards;
+}
+
+@keyframes aparecer {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes desaparecer {
+    from {opacity: 1;}
+    to {opacity: 0;}
+}
+
+/* =========================
+🌻 GIRASOLES CAÍDA
+========================= */
+.girasol {
+    position: fixed;
+    top: -20px;
+
+    z-index: 3;
+    pointer-events: none;
+
+    font-size: 24px;
+    opacity: 0.9;
+}
+
+@keyframes caer1 {
+    0% {transform: translateY(0) translateX(0) rotate(0deg);}
+    100% {transform: translateY(100vh) translateX(50px) rotate(360deg);}
+}
+
+@keyframes caer2 {
+    0% {transform: translateY(0) translateX(0) rotate(0deg);}
+    100% {transform: translateY(100vh) translateX(-50px) rotate(-360deg);}
+}
+
+/* =========================
+💌 GALERÍA
+========================= */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.galeria img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* =========================
+🎥 VIDEOS
+========================= */
+iframe {
+    width: 100%;
+    max-width: 400px;
+    height: 220px;
+    border-radius: 10px;
+}
+
+/* =========================
+🎮 UI JUEGO
+========================= */
+.ui {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.ui h2 {
+    margin: 5px;
+    color: #fff;
+}
+
+/* =========================
+🎮 TABLERO
+========================= */
+.board {
+    display: grid;
+    grid-template-columns: repeat(6, 50px);
+    grid-gap: 5px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.cell {
+    width: 50px;
+    height: 50px;
+
+    background: #222;
+    border-radius: 10px;
+
+    font-size: 24px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cell:hover {
+    transform: scale(1.1);
+}
+
+/* =========================
+📱 MODO CELULAR
+========================= */
+@media (max-width: 768px) {
+
+    .container {
+        width: 95%;
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+        font-size: 15px;
+    }
+
+    .galeria {
+        grid-template-columns: 1fr;
+    }
+
+    iframe {
+        height: 200px;
+    }
+
+    .board {
+        grid-template-columns: repeat(6, 40px);
+    }
+
+    .cell {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+}

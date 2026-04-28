@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candy Flowers 🌻🌹</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="fade">
+
+<div class="container">
+
+    <!-- 🎮 UI DE NIVEL -->
+    <div class="ui">
+        <h2>🌻 Nivel: <span id="level">1</span></h2>
+        <p>🎯 Meta: <span id="goal">40</span> puntos</p>
+        <p>💛 Puntos: <span id="score">0</span></p>
+    </div>
+
+    <!-- 🎮 TABLERO -->
+    <div id="board" class="board"></div>
+
+    <br>
+
+    <!-- 🔙 VOLVER -->
+    <a href="principal.html">
+        <button>Volver 💛</button>
+    </a>
+
+</div>
+
+<!-- 🎵 SONIDO (opcional si ya lo usas en JS) -->
+<audio id="sound" src="explosion.mp3"></audio>
+
+<!-- 🎮 SCRIPT DEL JUEGO -->
+<script src="juego.js"></script>
+
+</body>
+</html>
